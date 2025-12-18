@@ -1,0 +1,58 @@
+[gd_scene load_steps=8 format=2]
+
+[ext_resource path="res://Scripts/Player/Projectile.gd" type="Script" id=1]
+[ext_resource path="res://assets/Graphics/spritesheets/laser-bolts.png" type="Texture" id=2]
+[ext_resource path="res://assets/SFX/laser_ship.wav" type="AudioStream" id=3]
+
+[sub_resource type="AtlasTexture" id=1]
+atlas = ExtResource( 2 )
+region = Rect2( 0, 16, 16, 16 )
+
+[sub_resource type="AtlasTexture" id=2]
+atlas = ExtResource( 2 )
+region = Rect2( 16, 16, 16, 16 )
+
+[sub_resource type="SpriteFrames" id=3]
+animations = [ {
+"frames": [ SubResource( 1 ), SubResource( 2 ) ],
+"loop": true,
+"name": "Idle",
+"speed": 5.0
+} ]
+
+[sub_resource type="RectangleShape2D" id=4]
+extents = Vector2( 2.07673, 4.84387 )
+
+[node name="Projectile" type="Area2D" groups=[
+"projectile",
+]]
+scale = Vector2( 2, 2 )
+collision_layer = 2
+collision_mask = 4
+script = ExtResource( 1 )
+__meta__ = {
+"_edit_group_": true
+}
+direction = Vector2( 0, -6 )
+damage = 1
+
+[node name="AnimatedSprite" type="AnimatedSprite" parent="."]
+frames = SubResource( 3 )
+animation = "Idle"
+frame = 1
+playing = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2( -0.420448, -1.1919 )
+shape = SubResource( 4 )
+
+[node name="VisibilityNotifier2D" type="VisibilityNotifier2D" parent="."]
+position = Vector2( -0.52556, 0.473004 )
+scale = Vector2( 0.25896, 0.65313 )
+
+[node name="SFX" type="AudioStreamPlayer" parent="."]
+stream = ExtResource( 3 )
+autoplay = true
+
+[connection signal="area_entered" from="." to="." method="on_area_entered"]
+[connection signal="screen_exited" from="VisibilityNotifier2D" to="." method="on_screen_exited"]

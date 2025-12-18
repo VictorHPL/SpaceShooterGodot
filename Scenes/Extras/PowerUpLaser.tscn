@@ -1,0 +1,38 @@
+[gd_scene load_steps=8 format=2]
+
+[ext_resource path="res://assets/FinalSpace/Extras/cukieazul4.png" type="Texture" id=1]
+[ext_resource path="res://assets/FinalSpace/Extras/cukieazul3.png" type="Texture" id=2]
+[ext_resource path="res://assets/FinalSpace/Extras/cukieazul1.png" type="Texture" id=3]
+[ext_resource path="res://assets/FinalSpace/Extras/cukieazul2.png" type="Texture" id=4]
+[ext_resource path="res://Scripts/Extras/PowerUpLaser.gd" type="Script" id=5]
+
+[sub_resource type="SpriteFrames" id=1]
+animations = [ {
+"frames": [ ExtResource( 3 ), ExtResource( 3 ), ExtResource( 3 ), ExtResource( 4 ), ExtResource( 2 ), ExtResource( 1 ) ],
+"loop": true,
+"name": "padrao",
+"speed": 5.0
+} ]
+
+[sub_resource type="CircleShape2D" id=2]
+radius = 7.03577
+
+[node name="PowerUpLaser" type="Area2D" groups=[
+"power_up_laser",
+]]
+scale = Vector2( 2, 2 )
+collision_layer = 16
+script = ExtResource( 5 )
+velocity = Vector2( 0, 2 )
+
+[node name="AnimatedSprite" type="AnimatedSprite" parent="."]
+frames = SubResource( 1 )
+animation = "padrao"
+frame = 1
+playing = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2( 0, 1 )
+shape = SubResource( 2 )
+
+[connection signal="area_entered" from="." to="." method="on_area_entered"]
